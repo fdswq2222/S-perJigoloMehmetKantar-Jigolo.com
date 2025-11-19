@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mehmet Kantar – Özel Hizmet</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d0d0d;
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(45deg, #760000, #2a0000);
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .photo-box {
+            margin: 20px auto;
+            text-align: center;
+        }
+        .photo-box img {
+            width: 260px;
+            height: 260px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 3px solid #ff0000;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 300px;
+            background: #1c1c1c;
+            border: 2px solid #760000;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .price {
+            font-size: 26px;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #ff3c3c;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff0000;
+            padding: 12px 20px;
+            margin-top: 10px;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #b80000;
+        }
+
+        /* ÖDEME PENCERESİ */
+        .payment-popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-box {
+            background: #1a1a1a;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            border: 2px solid #ff0000;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .story {
+            margin: 50px auto;
+            max-width: 800px;
+            padding: 20px;
+            background: #1c1c1c;
+            border-left: 5px solid #ff0000;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            background: #1a0000;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    🔥 MEHMET KANTAR – ÖZEL PROFESYONEL JİGOLO HİZMETİ 🔥
+</header>
+
+<!-- FOTOĞRAF ALANI (BURAYA FOTOĞRAF KOY) -->
+<div class="photo-box">
+    <img src="as11111.jpg" alt="Mehmet Kantar Fotoğrafı">
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Normal Paket</h2>
+        <p>Sohbet & tanışma – standart hizmet.</p>
+        <p class="price">900 TL</p>
+        <button class="btn" onclick="openPayment('Normal Paket', 900)">Satın Al</button>
+    </div>
+
+    <div class="card">
+        <h2>VIP Paket</h2>
+        <p>Özel ilgi & tam gün hızlı dönüş.</p>
+        <p class="price">1500 TL</p>
+        <button class="btn" onclick="openPayment('VIP Paket', 1500)">VIP Satın Al</button>
+    </div>
+
+    <div class="card">
+        <h2>Ultra Paket</h2>
+        <p>Premium hizmet + özel etkinlik eşlik.</p>
+        <p class="price">3500 TL</p>
+        <button class="btn" onclick="openPayment('Ultra Paket', 3500)">Ultra Satın Al</button>
+    </div>
+
+</div>
+
+
+<!-- ÖDEME POPUP -->
+<div id="payment" class="payment-popup">
+    <div class="payment-box">
+        <h2 id="paketName">Ödeme</h2>
+        <p id="paketFiyat"></p>
+
+        <input type="text" placeholder="Kart Numarası">
+        <input type="text" placeholder="Son Kullanma Tarihi (AA/YY)">
+        <input type="text" placeholder="CVV">
+
+        <button class="btn" style="width: 100%;" onclick="fakePay()">Ödemeyi Tamamla</button>
+        <br><br>
+        <button class="btn" style="background:#444;" onclick="closePay()">Kapat</button>
+    </div>
+</div>
+
+
+<!-- HİKAYE -->
+<div class="story">
+    <h2>Hakkında – Mehmet Kantar</h2>
+    <p>
+        Mehmet Kantar… Sadece bir isim değil, bir efsane.  
+        Girdiği ortamda tüm bakışları üzerine çeken, kaslı fiziğiyle dikkatleri anında toplayan bir profil.
+        Kendine bakan, karizmatik ve özgüvenli yapısıyla çevresinde hayranlık uyandırır.
+    </p>
+    <p>
+        Sporla geçen yılların ardından oluşan güçlü fiziği, bakımına gösterdiği özen  
+        ve centilmen tavırları onu eşsiz yapar. Sohbeti samimi, enerjisi yüksek  
+        ve birlikte geçirilen zamanı unutulmaz kılan biri.
+    </p>
+    <p>
+        📞 İletişim Numarası: <b>0542 583 3965</b>
+    </p>
+</div>
+
+<footer>
+    © 2025 Mehmet Kantar – Özel Hizmet Platformu
+</footer>
+
+
+<script>
+    function openPayment(paket, fiyat) {
+        document.getElementById("paketName").innerText = paket;
+        document.getElementById("paketFiyat").innerText = fiyat + " TL";
+        document.getElementById("payment").style.display = "flex";
+    }
+
+    function closePay() {
+        document.getElementById("payment").style.display = "none";
+    }
+
+    function fakePay() {
+        alert("Ödeme başarılı! 😂 Şaka şaka, trollendin!");
+    }
+</script>
+
+</body>
+</html>
